@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import API from "../../api/api";
 import { ListAPI } from "../../api/ListAPI";
 import Loading from "../../components/Loading";
@@ -60,7 +60,7 @@ export default function Results() {
       setResults(resultRes.data.results);
       setStatus("result_found");
 
-    } catch (err) {
+    } catch {
       setStatus("error");
     }
   };

@@ -9,8 +9,10 @@ import {
   LogIn,
   User,
 } from "lucide-react";
+import { useLanguage } from "../i18n/useLanguage";
 
 export default function Navbar() {
+  const { language, setLanguage } = useLanguage();
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -327,6 +329,18 @@ export default function Navbar() {
               Login
             </Link>
           )}
+          <button
+            type="button"
+            onClick={() => setLanguage(language === "bn" ? "en" : "bn")}
+            aria-label={language === "bn" ? "Switch to English" : "বাংলায় দেখুন"}
+            className={`ml-2 rounded-full border px-3 py-2 text-sm font-bold transition ${
+              scrolled
+                ? "border-[#00236f] text-[#00236f] hover:bg-[#00236f] hover:text-white"
+                : "border-white/60 text-white hover:bg-white hover:text-[#00236f]"
+            }`}
+          >
+            {language === "bn" ? "English" : "বাংলা"}
+          </button>
         </div>
 
 
@@ -367,6 +381,13 @@ export default function Navbar() {
         }`}
       >
         <div className="max-h-[80vh] overflow-y-auto px-5 py-5">
+          <button
+            type="button"
+            onClick={() => setLanguage(language === "bn" ? "en" : "bn")}
+            className="mb-3 w-full rounded-lg border border-[#00236f] px-4 py-3 text-left text-sm font-bold text-[#00236f]"
+          >
+            {language === "bn" ? "English" : "বাংলা"}
+          </button>
 
           <MobileLink
             to="/"

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import API from "../api/api";
 import { ClipboardList, FileText, Award } from "lucide-react";
@@ -12,10 +12,6 @@ export default function ExamCard() {
     data: exams,
     loading,
     error,
-    page,
-    setPage,
-    next,
-    previous,
   } = ListAPI(examapi);
   // Map exam titles to icons (fallback → ClipboardList)
   const iconMap = {

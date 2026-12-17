@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import React from "react";
 import API from "../api/api";
 import Pagination from "../components/Pagination";
 import {ListAPI} from "../api/ListAPI";
@@ -37,7 +36,6 @@ export default function ClassStudents({grade, group}) {
     const {
     data: students,
     loading,
-    error,
     page,
     setPage,
     next,

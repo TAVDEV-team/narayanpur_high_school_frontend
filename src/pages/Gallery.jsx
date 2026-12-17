@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import API from "../api/api";
 import { Plus, ImagePlus, FolderPlus, Trash2, MoreVertical, X } from "lucide-react";
 

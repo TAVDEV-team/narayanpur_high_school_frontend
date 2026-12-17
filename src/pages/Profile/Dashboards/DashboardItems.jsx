@@ -10,7 +10,7 @@ LogOut,
 } from "lucide-react";
 
 
-  export default function DashboardItems({ account, role, navigate, handleLogout, isLoggingOut }){
+  export default function DashboardItems({ role, navigate, handleLogout, isLoggingOut }){
     return (
       <div>
         {/* Conditional rendering for Headmaster */}

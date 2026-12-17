@@ -1,8 +1,5 @@
 import { useParams } from "react-router-dom";
-import ClassGroups from "./ClassGroups";
 import ClassStudents from "./ClassStudents";
-
-const noGroupGrades = ["6", "7", "8","9_science","10_science"];
 
 export default function GradeHandler() {
   const { grade } = useParams();

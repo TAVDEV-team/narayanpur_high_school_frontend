@@ -1,24 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { FaHome, FaPhone, FaEnvelope, FaFacebook, FaGooglePlusG, FaLinkedin } from "react-icons/fa";
 import API from "../api/api";
-import { motion } from "framer-motion";
 import Loading from "../components/Loading";
 export default function ContactPage() {
   const [contact, setContact] = useState({});
-  const [about, setAbout] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     async function fetchData() {
       try {
-        const [contactRes, aboutRes] = await Promise.all([
-          API.get("/nphs/schools/1"),
-          API.get("/nphs/about/"),
-        ]);
+        const contactRes = await API.get("/nphs/schools/1");
 
         setContact(contactRes.data);
-        setAbout(aboutRes.data[0] || {}); // grab first if array
         setLoading(false);
       } catch (err) {
         console.error(err);

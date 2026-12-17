@@ -30,8 +30,6 @@ const isUpdate = Boolean(existingResultId);
 
     const {
     data:exams,
-    loading:exam_loading,
-    error:exam_error,
   }= ListAPI("/result/exam/")
 
 
@@ -101,7 +99,7 @@ const isUpdate = Boolean(existingResultId);
           `/nphs/classes/${form.aclass}/`
         );
         setSubjects(res.data.all_subjects || []); // ✅ subjects come from here
-      } catch (error) {
+      } catch {
         setMessage({ type: "error", text: "⚠️ Failed to fetch subjects for this class." });
         setSubjects([]);
       } finally {
@@ -233,7 +231,7 @@ useEffect(() => {
       setResolvedStudent(student);
       setForm((prev) => ({ ...prev, student: student.id }));
       setStudentStatus("found");
-    } catch (err) {
+    } catch {
       if (cancelled) return;
       setStudentStatus("error");
     }
