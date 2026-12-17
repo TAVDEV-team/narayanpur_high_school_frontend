@@ -204,6 +204,10 @@ The profile route redirects unauthenticated users to `/login`. Logout and token-
 
 ## Deployment
 
+### Search engine metadata
+
+The public pages have route-specific titles, descriptions, canonical URLs, and social preview metadata. `public/robots.txt` and `public/sitemap.xml` are served as static files, and account/management routes are marked `noindex`. The canonical site URL is configured in `src/components/SeoMetadata.jsx` and the root metadata in `index.html`; keep both aligned with the verified production domain when it changes.
+
 ### Vercel
 
 `vercel.json` rewrites every route to `index.html`, allowing React Router routes to work on refresh.
