@@ -1,76 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, GraduationCap, PenTool, NotebookText, Scroll } from "lucide-react"; // fancy icons
-
 import {ListAPI} from "../api/ListAPI"
 import Loading from "../components/Loading";
-
-
-
-
-const classes = [
-  {
-    grade: 6,
-    title: "Class 6",
-    description: {
-      total: 56,
-      male: 19,
-      female: 37
-    },
-    icon: <BookOpen size={48} className="text-indigo-600" />
-  },
-  {
-    grade: 7,
-    title: "Class 7",
-    description: {
-      total: 50,
-      male: 28,
-      female: 22
-    },
-    icon: <NotebookText size={48} className="text-green-600" />
-  },
-  {
-    grade: 8,
-    title: "Class 8",
-    description: {
-      total: 54,
-      male: 23,
-      female: 31
-    },
-    icon: <PenTool size={48} className="text-pink-600" />
-  },
-  {
-    grade: 9,
-    title: "Class 9",
-    description: {
-      total: 45,
-      male: 23,
-      female: 22
-    },
-    icon: <Scroll size={48} className="text-yellow-600" />
-  },
-  {
-    grade: 10,
-    title: "Class 10",
-    description: {
-      total: 42,
-      male: 20,
-      female: 22
-    },
-    icon: <GraduationCap size={48} className="text-purple-600" />
-  },
-];
-
 
 export default function StudentPortal() {
     const {
     data: class_meta,
     loading,
-    error,
-    page,
-    setPage,
-    next,
-    previous,
   } = ListAPI("/nphs/classes/");
   console.log(class_meta);
 

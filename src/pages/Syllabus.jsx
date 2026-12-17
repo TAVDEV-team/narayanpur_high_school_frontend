@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import API from "../api/api"
 import Loading from "../components/Loading";
 

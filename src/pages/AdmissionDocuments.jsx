@@ -70,7 +70,7 @@ const taka = (amount) => `৳${amount}`;
 function SectionTitle({ icon: Icon, children }) {
   return (
     <div className="mt-10 mb-3 flex items-center gap-2">
-      <Icon className="h-5 w-5 text-[#9A6B00]" aria-hidden="true" />
+      {React.createElement(Icon, { className: "h-5 w-5 text-[#9A6B00]", "aria-hidden": true })}
       <h2 className={`${serif} text-xl font-bold text-[#0A1F6B] sm:text-2xl`}>
         {children}
       </h2>

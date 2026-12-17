@@ -1,4 +1,5 @@
 // src/pages/Notices/ApprovedNotices.jsx
+import { createElement } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -92,7 +93,7 @@ function NoticeBox({ icon: Icon, title, subtitle, count, headerColor, children }
     <div className="mt-5 overflow-hidden rounded-xl border border-[#D5DBEE] bg-white">
       <div className={`flex items-center justify-between gap-3 px-4 py-3 ${headerColor}`}>
         <div className="flex items-center gap-2">
-          <Icon className="h-5 w-5 text-[#F5C518]" aria-hidden="true" />
+          {createElement(Icon, { className: "h-5 w-5 text-[#F5C518]", "aria-hidden": true })}
           <div>
             <h2 className={`${serif} text-base font-bold text-white sm:text-lg`}>
               {title}
@@ -115,7 +116,7 @@ function NoticeBox({ icon: Icon, title, subtitle, count, headerColor, children }
 function EmptyMessage({ icon: Icon, title, text }) {
   return (
     <div className="flex flex-col items-center gap-1.5 rounded-[10px] border border-dashed border-[#C5CDE6] bg-[#F7F8FC] px-4 py-7 text-center">
-      <Icon className="h-6 w-6 text-[#9A6B00]" aria-hidden="true" />
+      {createElement(Icon, { className: "h-6 w-6 text-[#9A6B00]", "aria-hidden": true })}
       <p className={`${serif} text-base font-bold text-[#0A1F6B]`}>{title}</p>
       <p className="text-xs text-[#5A6280]">{text}</p>
     </div>

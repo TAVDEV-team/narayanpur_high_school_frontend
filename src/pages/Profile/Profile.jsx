@@ -30,7 +30,7 @@ const AccountDashboard = () => {
       try {
         const res = await API.get(`/user/account/${accountId}/`);
         setProfile(res.data);
-      } catch (err) {
+      } catch {
         setProfile(null);
       } finally {
         setLoading(false);
@@ -45,7 +45,7 @@ const AccountDashboard = () => {
     setIsLoggingOut(true);
     try {
       await API.post("/user/logout/");
-    } catch (_) {
+    } catch {
       // ignore
     } finally {
       localStorage.clear();

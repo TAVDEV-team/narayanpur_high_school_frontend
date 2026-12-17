@@ -242,8 +242,8 @@ export default function Fund() {
   const [history, setHistory] = useState([]);
   const [loadingBalance, setLoadingBalance] = useState(true);
   const [loadingHistory, setLoadingHistory] = useState(true);
-  const [errorBalance, setErrorBalance] = useState(null);
-  const [errorHistory, setErrorHistory] = useState(null);
+  const [, setErrorBalance] = useState(null);
+  const [, setErrorHistory] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [pendingTxs, setPendingTxs] = useState([]);
   const [addingError, setAddingError] = useState(null);
@@ -329,9 +329,9 @@ export default function Fund() {
       {showDateFilter && <DateFilterModal onClose={()=>setShowDateFilter(false)} onSubmit={handleDateFilterSubmit} />}
 
       <div className="mt-12">
-        <div className="flex justify-between items-center mb-6">
-          <h3 className="text-4xl font-semibold text-blue-950">Transaction History</h3>
-          <div className="flex gap-2">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h3 className="text-2xl font-semibold text-blue-950 sm:text-4xl">Transaction History</h3>
+          <div className="flex flex-wrap gap-2">
             <button onClick={()=>setShowDateFilter(true)} className="flex items-center gap-2 bg-blue-950 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-900 transition">Filter by Date</button>
             <SavePDF/>
           </div>
